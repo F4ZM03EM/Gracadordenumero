@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACTOS | DIVISOR +258</title>
+    <!-- Fontes elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- JSZip para download múltiplo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Tipografia minimalista */
+        h1, h2, h3 {
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 200;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+        }
+
+        h1 i {
+            opacity: 0.5;
+            margin-right: 0.5rem;
+        }
+
+        .subtitle {
+            color: #888;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Cards elegantes - preto com detalhes sutis */
+        .card {
+            background: #111111;
+            border: 1px solid #222;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #444;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 1rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .card-header i {
+            color: #666;
+        }
+
+        /* Formulários limpos */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #aaa;
+            font-weight: 300;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        textarea, input {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            padding: 1rem;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #666;
+            background: #000;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Grid flexível */
+        .flex-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .flex-item {
+            flex: 1 1 200px;
+        }
+
+        /* Botões minimalistas */
+        .btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .btn:hover {
+            border-color: #fff;
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #fff;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Estatísticas discretas */
+        .stats {
+            display: flex;
+            gap: 2rem;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 200;
+            color: #fff;
+        }
+
+        /* Divisor de grupos */
+        .groups-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .group-card {
+            background: #0c0c0c;
+            border: 1px solid #222;
+            padding: 1.5rem;
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .group-title {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .group-badge {
+            background: #1a1a1a;
+            padding: 0.2rem 1rem;
+            border: 1px solid #333;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .group-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .group-input input {
+            flex: 1;
+        }
+
+        /* Preview compacto */
+        .preview-list {
+            background: #050505;
+            border: 1px solid #222;
+            padding: 1rem;
+            max-height: 100px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            color: #888;
+            margin: 1rem 0;
+        }
+
+        .preview-item {
+            display: inline-block;
+            background: #1a1a1a;
+            padding: 0.2rem 0.5rem;
+            margin: 0.2rem;
+            border: 1px solid #333;
+        }
+
+        /* Tabela limpa */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #222;
+            background: #0a0a0a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            background: #000;
+            color: #888;
+            font-weight: 300;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #333;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #1a1a1a;
+            color: #ddd;
+        }
+
+        /* Ações de download */
+        .download-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #222;
+        }
+
+        /* Mensagens */
+        .info-message {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 1rem;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .warning {
+            color: #ffd700;
+            border-color: #333;
+        }
+
+        footer {
+            margin-top: 4rem;
+            color: #444;
+            font-weight: 300;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1><i class="fas fa-asterisk"></i> DIVISOR +258</h1>
+    <div class="subtitle">Contactos Moçambique · Agrupamento inteligente · vCard</div>
+
+    <!-- Card de entrada -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-paste" style="margin-right: 0.5rem;"></i> 01 · COLE OS CONTACTOS</h2>
+        </div>
+        
+        <div class="input-group">
+            <label>NÚMEROS OU VCARDS</label>
+            <textarea id="inputTexto" placeholder="846023085&#10;+258 82 345 6789&#10;83 123 4567&#10;85 9999 999&#10;&#10;ou vCards:&#10;BEGIN:VCARD&#10;FN:Amílcar&#10;TEL:846023085&#10;END:VCARD">846023085
++258 82 345 6789
+83 123 4567
+85 9999 999</textarea>
+        </div>
+
+        <div class="flex-row">
+            <div class="flex-item">
+                <label>TAMANHO DO GRUPO</label>
+                <input type="number" id="tamanhoGrupo" min="1" max="100" value="30">
+            </div>
+            <div class="flex-item">
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                        <input type="checkbox" id="addCountryCode" checked> +258 AUTOMÁTICO
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                        <input type="checkbox" id="ignoreInvalid" checked> IGNORAR INVÁLIDOS
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button class="btn btn-primary" id="btnProcessar"><i class="fas fa-calculator"></i> CALCULAR GRUPOS</button>
+            <button class="btn" id="btnLimpar"><i class="fas fa-undo-alt"></i> LIMPAR</button>
+        </div>
+    </div>
+
+    <!-- Painel de estatísticas -->
+    <div class="stats" id="statsPanel" style="display: none;">
+        <div class="stat-item">
+            <span class="stat-label">TOTAL CONTACTOS</span>
+            <span class="stat-value" id="totalContatos">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">GRUPOS NECESSÁRIOS</span>
+            <span class="stat-value" id="totalGrupos">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">CONTACTOS/GRUPO</span>
+            <span class="stat-value" id="tamanhoGrupoAtual">30</span>
+        </div>
+    </div>
+
+    <!-- Container para nomeação dos grupos (aparece após processar) -->
+    <div id="gruposContainer" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-tags" style="margin-right: 0.5rem;"></i> 02 · NOMEIE CADA GRUPO</h2>
+            </div>
+            <div id="gruposList"></div>
+            <div class="info-message" id="previewGlobal" style="margin-top: 1rem;"></div>
+        </div>
+
+        <!-- Pré-visualização dos contactos processados -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-list" style="margin-right: 0.5rem;"></i> 03 · PRÉ-VISUALIZAÇÃO</h2>
+            </div>
+            <div class="table-wrapper">
+                <table id="tabelaContatos">
+                    <thead>
+                        <tr><th>#</th><th>NOME FINAL</th><th>NÚMERO</th><th>OPERADORA</th><th>GRUPO</th></tr>
+                    </thead>
+                    <tbody id="corpoTabela">
+                        <tr><td colspan="5" style="text-align: center; color: #444;">Processe os contactos primeiro</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Área de download -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-download" style="margin-right: 0.5rem;"></i> 04 · DOWNLOAD</h2>
+            </div>
+            <div id="downloadsList" class="groups-container"></div>
+            <div class="download-actions">
+                <button class="btn btn-primary" id="btnDownloadZip" style="flex: 2;"><i class="fas fa-file-archive"></i> BAIXAR TUDO (ZIP)</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-circle" style="font-size: 0.3rem; vertical-align: middle;"></i> DIVISÃO AUTOMÁTICA · SEM DUPLICADOS · NOMEAÇÃO INTELIGENTE <i class="fas fa-circle" style="font-size: 0.3rem; vertical-align: middle;"></i>
+    </footer>
+</div>
+
+<script>
+(function() {
+    // Configuração
+    const OPERADORAS = {
+        "84": "Vodacom", "85": "Vodacom",
+        "82": "mCel",    "83": "mCel",
+        "86": "Movitel", "87": "Movitel"
+    };
+
+    // Estado da aplicação
+    let contactosProcessados = [];
+    let grupos = [];
+    let nomesGrupos = [];
+
+    // Elementos DOM
+    const inputTexto = document.getElementById('inputTexto');
+    const tamanhoGrupo = document.getElementById('tamanhoGrupo');
+    const addCountryCode = document.getElementById('addCountryCode');
+    const ignoreInvalid = document.getElementById('ignoreInvalid');
+    const btnProcessar = document.getElementById('btnProcessar');
+    const btnLimpar = document.getElementById('btnLimpar');
+    const btnDownloadZip = document.getElementById('btnDownloadZip');
+    const statsPanel = document.getElementById('statsPanel');
+    const gruposContainer = document.getElementById('gruposContainer');
+    const gruposList = document.getElementById('gruposList');
+    const downloadsList = document.getElementById('downloadsList');
+    const corpoTabela = document.getElementById('corpoTabela');
+    const totalContatos = document.getElementById('totalContatos');
+    const totalGrupos = document.getElementById('totalGrupos');
+    const tamanhoGrupoAtual = document.getElementById('tamanhoGrupoAtual');
+    const previewGlobal = document.getElementById('previewGlobal');
+
+    // Funções de normalização (mantidas do original, mas melhoradas)
+    function normalizarNumero(raw, addCountry = true) {
+        if (!raw) return null;
+        let digits = raw.replace(/\D/g, '');
+        if (digits.length === 0) return null;
+
+        // Casos especiais para Moçambique
+        if (digits.startsWith('258')) {
+            if (digits.length === 12) return digits;
+            if (digits.length > 12) return null;
+            return null;
+        } else {
+            if (!addCountry) return null;
+            // Números moçambicanos: 9 dígitos começando com 8
+            if (digits.length === 9 && digits.startsWith('8')) {
+                return '258' + digits;
+            }
+            // Se tem 9 dígitos mas não começa com 8? (improvável, mas tentamos)
+            if (digits.length === 9) {
+                return '258' + digits;
+            }
+            return null;
+        }
+    }
+
+    function getOperadora(num12) {
+        if (!num12 || num12.length !== 12 || !num12.startsWith('258')) return 'Desconhecida';
+        const prefixo = num12.substring(3, 5);
+        return OPERADORAS[prefixo] || 'Outra';
+    }// Extrair vCards
+    function extrairVcards(texto) {
+        const contactos = [];
+        const linhas = texto.split(/\r?\n/);
+        let bloco = null;
+        let current = {};
+
+        for (let linha of linhas) {
+            linha = linha.trim();
+            if (linha.toUpperCase() === 'BEGIN:VCARD') {
+                bloco = [];
+                current = {};
+            } else if (linha.toUpperCase() === 'END:VCARD' && bloco !== null) {
+                if (current.nome && current.tel) {
+                    contactos.push({ nome: current.nome, tel: current.tel });
+                }
+                bloco = null;
+                current = {};
+            } else if (bloco !== null) {
+                if (linha.toUpperCase().startsWith('FN:')) {
+                    current.nome = linha.substring(3).trim();
+                } else if (linha.toUpperCase().startsWith('TEL;') || linha.toUpperCase().startsWith('TEL:')) {
+                    let partes = linha.split(':');
+                    if (partes.length > 1) {
+                        current.tel = partes[partes.length-1].trim();
+                    }
+                }
+            }
+        }
+        return contactos;
+    }
+
+    // Processar texto e extrair contactos únicos
+    function extrairContactos(texto, addCountry, ignorarInvalidos) {
+        const contactosMap = new Map(); // Para garantir unicidade
+        
+        if (/BEGIN:VCARD/i.test(texto)) {
+            const vcards = extrairVcards(texto);
+            for (let vc of vcards) {
+                if (!vc.tel) continue;
+                let normalizado = normalizarNumero(vc.tel, addCountry);
+                if (!normalizado && ignorarInvalidos) continue;
+                if (!normalizado) continue;
+                
+                if (!contactosMap.has(normalizado)) {
+                    contactosMap.set(normalizado, {
+                        nomeOriginal: vc.nome,
+                        numero: normalizado
+                    });
+                }
+            }
+        } else {
+            const linhas = texto.split(/\r?\n/);
+            for (let linha of linhas) {
+                linha = linha.trim();
+                if (linha === '') continue;
+                
+                let normalizado = normalizarNumero(linha, addCountry);
+                if (!normalizado) {
+                    const digits = linha.replace(/\D/g, '');
+                    if (digits.length >= 9) {
+                        normalizado = normalizarNumero(digits, addCountry);
+                    }
+                }
+                
+                if (!normalizado && !ignorarInvalidos) continue;
+                if (!normalizado) continue;
+                
+                if (!contactosMap.has(normalizado)) {
+                    contactosMap.set(normalizado, {
+                        nomeOriginal: null,
+                        numero: normalizado
+                    });
+                }
+            }
+        }
+        
+        return Array.from(contactosMap.values());
+    }
+
+    // Criar grupos baseado no tamanho
+    function criarGrupos(contactos, tamanho) {
+        const grupos = [];
+        for (let i = 0; i < contactos.length; i += tamanho) {
+            grupos.push(contactos.slice(i, i + tamanho));
+        }
+        return grupos;
+    }
+
+    // Gerar nome para contacto (com prefixo #)
+    function gerarNomeContacto(nomeGrupo, indiceNoGrupo) {
+        return `#${nomeGrupo}${indiceNoGrupo + 1}`;
+    }
+
+    // Gerar conteúdo VCF
+    function gerarVCF(contactos, nomeGrupo) {
+        let vcf = '';
+        contactos.forEach((contacto, idx) => {
+            const nomeCompleto = gerarNomeContacto(nomeGrupo, idx);
+            vcf += 'BEGIN:VCARD\n';
+            vcf += 'VERSION:3.0\n';
+            vcf += `FN:${nomeCompleto}\n`;
+            vcf += `TEL;TYPE=CELL:+${contacto.numero}\n`;
+            vcf += 'END:VCARD\n\n';
+        });
+        return vcf;
+    }
+
+    // Atualizar interface com grupos
+    function atualizarInterfaceGrupos() {
+        const tamanho = parseInt(tamanhoGrupo.value) || 30;
+        const contactos = extrairContactos(
+            inputTexto.value, 
+            addCountryCode.checked, 
+            ignoreInvalid.checked
+        );
+        
+        if (contactos.length === 0) {
+            alert('Nenhum contacto válido encontrado!');
+            return;
+        }
+
+        contactosProcessados = contactos;
+        grupos = criarGrupos(contactos, tamanho);
+        nomesGrupos = new Array(grupos.length).fill(''); // Inicializar vazio
+
+        // Mostrar estatísticas
+        statsPanel.style.display = 'flex';
+        totalContatos.textContent = contactos.length;
+        totalGrupos.textContent = grupos.length;
+        tamanhoGrupoAtual.textContent = tamanho;
+
+        // Construir interface de nomeação
+        let gruposHtml = '';
+        grupos.forEach((grupo, index) => {
+            const quantidade = grupo.length;
+            const preview = grupo.slice(0, 3).map(c => c.numero.slice(-9)).join(', ');
+            const mais = grupo.length > 3 ? ` +${grupo.length - 3}` : '';
+            
+            gruposHtml += `
+                <div class="group-card" data-grupo="${index}">
+                    <div class="group-header">
+                        <span class="group-title">GRUPO ${index + 1}</span>
+                        <span class="group-badge">${quantidade} CONTACTOS</span>
+                    </div>
+                    <div class="group-input">
+                        <input type="text" 
+                               class="nome-grupo" 
+                               data-index="${index}" 
+                               placeholder="ex: CLIENTES, AMIGOS, FAMILIA"
+                               value="${nomesGrupos[index] || ''}">
+                        <button class="btn btn-small preview-btn" data-index="${index}">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="preview-list" id="preview-${index}" style="display: none;">
+                        ${grupo.map(c => `<span class="preview-item">${c.numero}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        gruposList.innerHTML = gruposHtml;
+        
+        // Preview global
+        previewGlobal.innerHTML = `<i class="fas fa-info-circle"></i> Total: ${contactos.length} contactos · ${grupos.length} grupos · Último grupo: ${grupos[grupos.length-1].length} contactos`;
+
+        // Adicionar eventos aos inputs
+        document.querySelectorAll('.nome-grupo').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const index = e.target.dataset.index;
+                nomesGrupos[index] = e.target.value;
+                atualizarPreviewTabela();
+                atualizarBotoesDownload();
+            });
+        });
+
+        document.querySelectorAll('.preview-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const index = e.currentTarget.dataset.index;
+                const preview = document.getElementById(`preview-${index}`);
+                preview.style.display = preview.style.display === 'none' ? 'block' : 'none';
+            });
+        });
+
+        // Mostrar container de grupos
+        gruposContainer.style.display = 'block';
+        
+        // Atualizar tabela de preview
+        atualizarPreviewTabela();
+    }
+
+    // Atualizar tabela de pré-visualização
+    function atualizarPreviewTabela() {
+        let html = '';
+        let idxGlobal = 1;
+        
+        grupos.forEach((grupo, grupoIndex) => {
+            const nomeGrupo = nomesGrupos[grupoIndex] || `GRUPO${grupoIndex + 1}`;
+            grupo.forEach((contacto, contactoIndex) => {
+                const nomeFinal = gerarNomeContacto(nomeGrupo, contactoIndex);
+                html += `
+                    <tr>
+                        <td>${idxGlobal++}</td>
+                        <td>${nomeFinal}</td>
+                        <td>+${contacto.numero}</td>
+                        <td>${getOperadora(contacto.numero)}</td>
+                        <td>${grupoIndex + 1}</td>
+                    </tr>
+                `;
+            });
+        });
+
+        corpoTabela.innerHTML = html || '<tr><td colspan="5" style="text-align: center; color: #444;">Nenhum contacto para mostrar</td></tr>';
+    }
+
+    // Atualizar botões de download
+    function atualizarBotoesDownload() {
+        let downloadsHtml = '';
+        
+        grupos.forEach((grupo, index) => {
+            const nomeGrupo = nomesGrupos[index]?.trim() || `GRUPO${index + 1}`;
+            const nomeArquivo = `${nomeGrupo}.vcf`.replace(/\s+/g, '');
+            const vcfContent = gerarVCF(grupo, nomeGrupo);
+            
+            downloadsHtml += `
+                <div class="group-card">
+                    <div class="group-header">
+                        <span class="group-title">${nomeArquivo}</span>
+                        <span class="group-badge">${grupo.length} CONTACTOS</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-small download-single" data-index="${index}" style="flex: 1;">
+                            <i class="fas fa-download"></i> BAIXAR
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        downloadsList.innerHTML = downloadsHtml;
+
+        // Adicionar eventos aos botões individuais
+        document.querySelectorAll('.download-single').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const index = e.currentTarget.dataset.index;
+                const grupo = grupos[index];
+                const nomeGrupo = nomesGrupos[index]?.trim() || `GRUPO${index + 1}`;
+                const nomeArquivo = `${nomeGrupo}.vcf`.replace(/\s+/g, '');
+                const vcfContent = gerarVCF(grupo, nomeGrupo);
+                
+                const blob = new Blob([vcfContent], { type: 'text/vcard' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = nomeArquivo;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        });
+    }
+
+    // Download de todos como ZIP
+    function downloadTodosZip() {
+        const zip = new JSZip();
+        let algumNomeValido = false;
+
+        grupos.forEach((grupo, index) => {
+            const nomeGrupo = nomesGrupos[index]?.trim();
+            if (!nomeGrupo) {
+                alert(`Por favor, nomeie o GRUPO ${index + 1} antes de baixar.`);
+                return;
+            }
+            algumNomeValido = true;
+            const nomeArquivo = `${nomeGrupo}.vcf`.replace(/\s+/g, '');
+            const vcfContent = gerarVCF(grupo, nomeGrupo);
+            zip.file(nomeArquivo, vcfContent);
+        });
+
+        if (!algumNomeValido) return;
+
+        zip.generateAsync({ type: 'blob' }).then(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `contactos_${grupos.length}grupos.zip`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    }
+
+    // Event Listeners
+    btnProcessar.addEventListener('click', () => {
+        atualizarInterfaceGrupos();
+    });
+
+    btnLimpar.addEventListener('click', () => {
+        inputTexto.value = '';
+        statsPanel.style.display = 'none';
+        gruposContainer.style.display = 'none';
+        corpoTabela.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #444;">Processe os contactos primeiro</td></tr>';
+        contactosProcessados = [];
+        grupos = [];
+        nomesGrupos = [];
+    });
+
+    btnDownloadZip.addEventListener('click', downloadTodosZip);
+
+    // Validação do tamanho do grupo
+    tamanhoGrupo.addEventListener('input', () => {
+        let val = parseInt(tamanhoGrupo.value);
+        if (val < 1) tamanhoGrupo.value = 1;
+        if (val > 200) tamanhoGrupo.value = 200; // Limite razoável
+    });
+
+    // Carregar exemplo inicial
+    window.addEventListener('load', () => {
+        // Já tem texto de exemplo no textarea
+    });
+})();
+</script>
+</body>
+</html>
